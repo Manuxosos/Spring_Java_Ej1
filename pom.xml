@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        ╔══════════════════════════════════════════════════════════╗
+        ║          PROYECTO: BIBLIOTECA DIGITAL                   ║
+        ║      Aprende Spring Boot con un ejemplo real            ║
+        ╚══════════════════════════════════════════════════════════╝
+
+        Este pom.xml es el "corazón" del proyecto Maven.
+        Aquí declaramos:
+          - Quiénes somos (groupId, artifactId, version)
+          - Qué necesitamos (dependencies)
+          - Cómo construir (build/plugins)
+
+        Spring Boot "parent" nos da configuraciones por defecto
+        para versiones de librerías compatibles entre sí.
+    -->
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <!--
+            Spring Boot 3.4.1 — compatible con Java 25.
+            Spring Boot 3.2.x usaba Lombok 1.18.30 que no soporta Java 25.
+        -->
+        <version>3.4.1</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.ejemplo</groupId>
+    <artifactId>biblioteca</artifactId>
+    <version>1.0.0</version>
+    <name>Biblioteca Digital</name>
+    <description>
+        Sistema de gestión de biblioteca digital.
+        Proyecto educativo para aprender Spring Boot.
+    </description>
+
+    <properties>
+        <java.version>17</java.version>
+        <!-- Versión de la librería JWT -->
+        <jjwt.version>0.12.3</jjwt.version>
+        <!-- Versión de Springdoc para Swagger UI -->
+        <springdoc.version>2.3.0</springdoc.version>
+        <!--
+            Lombok actualizado para compatibilidad con Java 21+/25.
+            La versión que trae Spring Boot 3.2.3 (1.18.30) no soporta Java 25.
+            1.18.36+ añade soporte hasta Java 25.
+        -->
+        <!--
+            Lombok 1.18.38 — compatible con Java 25.
+            Java 25 cambió APIs internas del compilador (TypeTag).
+            1.18.38 es la primera versión que soporta Java 25 completamente.
+        -->
+        <lombok.version>1.18.38</lombok.version>
+    </properties>
+
+    <dependencies>
+
+        <!-- ═══════════════════════════════════════════════
+             SPRING WEB (Spring MVC)
+             Permite crear APIs REST y controladores HTTP.
+             Sin esto, no podríamos tener endpoints (/api/libros, etc.)
+             ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════
+             SPRING DATA JPA + HIBERNATE
+             Permite acceder a la base de datos con objetos Java.
+             Sin SQL directo: usamos métodos como findById(), save(), etc.
+             Hibernate implementa JPA y genera el SQL automáticamente.
+             ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════
+             SPRING SECURITY
+             Sistema de autenticación y autorización.
+             Controla quién puede acceder a qué endpoints.
+             Usaremos JWT (tokens) para la autenticación.
+             ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════
+             SPRING VALIDATION (Bean Validation)
+             Valida los datos que llegan en las peticiones.
+             Ejemplo: @NotBlank, @Email, @Min, @Max
+             Sin esto, cualquier dato inválido entraría al sistema.
+             ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════
+             SPRING ACTUATOR
+             Endpoints automáticos para monitorear la app:
+             /actuator/health  → estado de salud
+             /actuator/info    → información
+             /actuator/metrics → métricas de rendimiento
+             ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════
+             H2 DATABASE (Base de datos en memoria)
+             No necesitas instalar MySQL o PostgreSQL.
+             Los datos se guardan en RAM y se pierden al cerrar.
+             Perfecto para aprender y hacer pruebas.
+             ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════
+             LOMBOK
+             Genera código repetitivo automáticamente:
+             getters, setters, constructores, toString, etc.
+             Con @Data no necesitas escribir esos métodos.
+             ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════
+             SPRINGDOC OPENAPI (Swagger UI)
+             Genera documentación interactiva automáticamente.
+             Puedes probar los endpoints desde el navegador.
+             URL: http://localhost:8080/swagger-ui.html
+             ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>${springdoc.version}</version>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════
+             JWT (JSON Web Tokens)
+             Tokens seguros para autenticar usuarios sin sesiones.
+             El servidor genera un token firmado al hacer login.
+             El cliente lo envía en cada petición: Bearer <token>
+             ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>${jjwt.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════
+             TESTS
+             spring-boot-starter-test incluye JUnit 5,
+             Mockito y AssertJ para escribir pruebas.
+             ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Plugin principal de Spring Boot: empaqueta la app como JAR ejecutable -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <!-- Excluimos Lombok del JAR final (solo se usa en compilación) -->
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+
+            <!--
+                Plugin del compilador de Java.
+                Necesario para configurar Lombok como procesador de anotaciones
+                cuando se usa Java 21+ (Java 25 en este caso).
+
+                annotationProcessorPaths → Le dice al compilador que use Lombok
+                para generar código en tiempo de compilación (@Data, @Builder, etc.)
+
+                compilerArgs → Argumentos adicionales para el compilador:
+                  - enable-native-access: necesario en Java 21+ con algunas librerías
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                    <annotationProcessorPaths>
+                        <!-- Lombok DEBE estar aquí para procesar @Data, @Builder, etc. -->
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                    <compilerArgs>
+                        <arg>-Xlint:unchecked</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

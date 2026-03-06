@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(java -version)",
+      "Bash(cmd /c \"mvnw.cmd spring-boot:run\")",
+      "Bash(powershell -Command \"& { .\\\\mvnw.cmd spring-boot:run 2>&1 }\")",
+      "Bash(cmd /c \"cd /d D:\\\\ClasesManu\\\\JavaManu\\\\Spring_Ej1 && mvnw.cmd --version\")",
+      "Bash(MVN=\"$USERPROFILE/.m2/wrapper/dists/apache-maven-3.9.6-bin/3311e1d4/apache-maven-3.9.6/bin/mvn\")",
+      "Bash(\"$MVN\" compile)",
+      "Bash(\"$MVN\" compile -q)",
+      "Bash(curl -s http://localhost:8080/actuator/health)",
+      "Bash(curl -s http://localhost:8080/api/libros?page=0&size=3)",
+      "Bash(python -m json.tool)",
+      "Bash(curl -s \"http://localhost:8080/api/libros\")",
+      "Bash(curl -s -X POST http://localhost:8080/api/auth/login -H \"Content-Type: application/json\" -d '{\"\"email\"\":\"\"admin@biblioteca.com\"\",\"\"password\"\":\"\"Admin1234\"\"}')",
+      "Bash(git add requirements.txt .env.example .gitignore README.md app/)",
+      "Bash(git config user.email \"manuxosos@github.com\")",
+      "Bash(git config user.name \"Manuxosos\")",
+      "Bash(git commit:*)",
+      "Bash(git push -u origin main)",
+      "Bash(python -m venv venv)",
+      "Bash(venv/Scripts/pip install -r requirements.txt)",
+      "Bash(venv/Scripts/pip install \"pydantic[email]\")",
+      "Bash(curl -s -X POST http://localhost:8000/api/auth/login -H \"Content-Type: application/json\" -d '{\"\"email\"\":\"\"admin@shopflow.com\"\",\"\"password\"\":\"\"Admin1234\"\"}')"
+    ]
+  }
+}
